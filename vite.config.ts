@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     // base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : "/",
-    base: "/ut430-interagency/",
+    base: '/UT430-Interagency-Combined/',
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,
