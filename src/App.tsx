@@ -4,7 +4,7 @@ import "leaflet/dist/leaflet.css";
 import * as XLSX from "xlsx";
 import proj4 from "proj4";
 
-const assets = "/assets";
+const assets = `${import.meta.env.BASE_URL}assets`;
 
 type SheetRow = Record<string, string | number | boolean | undefined>;
 
