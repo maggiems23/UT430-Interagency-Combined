@@ -274,13 +274,14 @@ function PropertyImage({ src, label }: { src: string; label: string }) {
   return <img src={src} alt={label} onError={() => setFailed(true)} />;
 }
 
-function ParcelMap({
+ffunction ParcelMap({
   lots,
   layers,
   layersError,
   compact = false,
   onSelect,
   onParcelSelect,
+  selectedParcel,
 }: {
   lots: Array<Pick<Lot, "parcelId" | "address">>;
   layers: ParcelLayerIndex | null;
@@ -288,6 +289,7 @@ function ParcelMap({
   compact?: boolean;
   onSelect?: () => void;
   onParcelSelect?: (parcelId: string) => void;
+  selectedParcel?: string;
 }) {
   const mapElement = useRef<HTMLDivElement>(null);
   const parcelLayers = useMemo(() => {
