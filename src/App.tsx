@@ -274,7 +274,7 @@ function PropertyImage({ src, label }: { src: string; label: string }) {
   return <img src={src} alt={label} onError={() => setFailed(true)} />;
 }
 
-ffunction ParcelMap({
+function ParcelMap({
   lots,
   layers,
   layersError,
@@ -430,7 +430,23 @@ ffunction ParcelMap({
       ),
     );
 
-    if (bounds.isValid()) {
+    const selectedLot = selectedParcel
+      ? parcelLayers.lotGeoms.find(
+          (feature) =>
+            String(feature.properties?.parcel_id) === String(selectedParcel)
+        )
+      : null;
+    
+    if (!compact && selectedLot) {
+      const selectedBounds = L.geoJSON(selectedLot).getBounds();
+    
+      if (selectedBounds.isValid()) {
+        map.fitBounds(selectedBounds, {
+          padding: [35, 35],
+          maxZoom: 19,
+        });
+      }
+    } else if (bounds.isValid()) {
       map.fitBounds(bounds, {
         padding: compact ? [5, 5] : [35, 35],
         maxZoom: compact ? 19 : 17,
@@ -440,7 +456,7 @@ ffunction ParcelMap({
     return () => {
       map.remove();
     };
-  }, [compact, featureCount, onParcelSelect, parcelLayers, lots]);
+  }, [compact, featureCount, onParcelSelect, parcelLayers, lots, selectedParcel]);
 
   if (!layers || !featureCount) {
     return (
@@ -1048,6 +1064,7 @@ export default function App() {
                 lots={mapLots}
                 layers={mapLayers}
                 layersError={mapLayersError}
+                selectedParcel={selectedParcel}
               />
               <div className="map-legend" aria-label="Map layer legend">
                 <div><span className="legend-swatch legend-swatch-lots" />LotGeom</div>
