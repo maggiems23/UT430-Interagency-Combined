@@ -126,7 +126,10 @@ type FitCriteria = {
 };
 
 const fitsDirectly = (lot: Lot, criteria: FitCriteria) =>
-  lot.buildableWidth >= criteria.width && lot.buildableDepth >= criteria.depth;
+  criteria.mode === "plans"
+    ? lot.width >= criteria.width && lot.depth >= criteria.depth
+    : lot.buildableWidth >= criteria.width &&
+      lot.buildableDepth >= criteria.depth;
 
 const needsAdjacentLot = (lot: Lot, criteria: FitCriteria) =>
   (criteria.mode === "structure"
